@@ -3,19 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-const PRELOADER_VIDEO_SRC = '/videos/composicao-2-2.mp4';
-const EXIT_ANIMATION_MS = 550;
-const FINAL_FRAME_OFFSET = 0.04;
-const MAX_PRELOADER_MS = 8_000;
+const PRELOADER_VIDEO_SRC = '/videos/composicao-2-2-optimized.mp4';
+const PRELOADER_MOBILE_VIDEO_SRC = '/videos/composicao-2-2-mobile.mp4';
+const EXIT_ANIMATION_MS = 0;
+const MIN_PRELOADER_MS = 3_000;
+const MAX_PRELOADER_MS = 3_000;
 
-type Phase = 'playing' | 'holding' | 'exiting' | 'hidden';
+type Phase = 'playing' | 'exiting' | 'hidden';
 
 export default function Preloader() {
   const [phase, setPhase] = useState<Phase>('playing');
-  const [pageReady, setPageReady] = useState(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const hasStartedRef = useRef(false);
-  const hasCompletedVideoRef = useRef(false);
   const previousHtmlOverflowRef = useRef<string | null>(null);
   const previousBodyOverflowRef = useRef<string | null>(null);
 
@@ -24,36 +21,6 @@ export default function Preloader() {
   const beginExit = useCallback(() => {
     setPhase((currentPhase) => (currentPhase === 'hidden' ? currentPhase : 'exiting'));
   }, []);
-
-  const freezeOnLastFrame = useCallback(() => {
-    const video = videoRef.current;
-    if (!video) {
-      return;
-    }
-
-    if (Number.isFinite(video.duration) && video.duration > FINAL_FRAME_OFFSET) {
-      video.currentTime = Math.max(video.duration - FINAL_FRAME_OFFSET, 0);
-    }
-
-    video.pause();
-  }, []);
-
-  const handleVideoFinished = useCallback(() => {
-    if (hasCompletedVideoRef.current) {
-      return;
-    }
-
-    hasCompletedVideoRef.current = true;
-    freezeOnLastFrame();
-
-    setPhase((currentPhase) => {
-      if (pageReady) {
-        return currentPhase === 'hidden' ? currentPhase : 'exiting';
-      }
-
-      return 'holding';
-    });
-  }, [freezeOnLastFrame, pageReady]);
 
   useEffect(() => {
     if (!hideScroll) {
@@ -87,52 +54,30 @@ export default function Preloader() {
   }, []);
 
   useEffect(() => {
-    const markPageReady = () => {
-      setPageReady(true);
+    const startedAt = performance.now();
+    let exitTimeout: number | undefined;
+
+    const exitAfterMinimum = () => {
+      const elapsed = performance.now() - startedAt;
+      exitTimeout = window.setTimeout(beginExit, Math.max(MIN_PRELOADER_MS - elapsed, 0));
     };
 
     if (document.readyState === 'complete') {
-      markPageReady();
-      return;
+      exitAfterMinimum();
+    } else {
+      window.addEventListener('load', exitAfterMinimum, { once: true });
     }
 
-    window.addEventListener('load', markPageReady, { once: true });
-    return () => {
-      window.removeEventListener('load', markPageReady);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!pageReady || !hasCompletedVideoRef.current) {
-      return;
-    }
-
-    beginExit();
-  }, [beginExit, pageReady]);
-
-  useEffect(() => {
     const fallbackTimeout = window.setTimeout(beginExit, MAX_PRELOADER_MS);
 
     return () => {
+      window.removeEventListener('load', exitAfterMinimum);
+      if (exitTimeout !== undefined) {
+        window.clearTimeout(exitTimeout);
+      }
       window.clearTimeout(fallbackTimeout);
     };
   }, [beginExit]);
-
-  const handleLoadedData = () => {
-    const video = videoRef.current;
-    if (!video || hasStartedRef.current || !video.paused) {
-      return;
-    }
-
-    hasStartedRef.current = true;
-
-    const playPromise = video.play();
-    if (playPromise instanceof Promise) {
-      playPromise.catch(() => {
-        handleVideoFinished();
-      });
-    }
-  };
 
   return (
     <AnimatePresence>
@@ -143,6 +88,8 @@ export default function Preloader() {
           transition={{ duration: EXIT_ANIMATION_MS / 1000, ease: 'easeInOut' }}
           onAnimationComplete={() => {
             if (phase === 'exiting') {
+              document.documentElement.dataset.preloaderDone = 'true';
+              window.dispatchEvent(new Event('bossledger:preloader-finished'));
               setPhase('hidden');
             }
           }}
@@ -150,23 +97,16 @@ export default function Preloader() {
           aria-hidden="true"
         >
           <video
-            ref={videoRef}
-            className="absolute inset-0 h-full w-full scale-[0.84] object-contain object-center sm:scale-100 sm:object-cover"
+            className="absolute inset-0 h-full w-full scale-[1.65] object-contain object-center sm:scale-100 sm:object-cover"
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             autoPlay
-            onPlay={() => {
-              hasStartedRef.current = true;
-            }}
-            onLoadedData={handleLoadedData}
-            onEnded={handleVideoFinished}
-            onError={handleVideoFinished}
           >
+            <source media="(max-width: 767px)" src={PRELOADER_MOBILE_VIDEO_SRC} type="video/mp4" />
             <source src={PRELOADER_VIDEO_SRC} type="video/mp4" />
           </video>
 
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.08),transparent_18%,transparent_82%,rgba(0,0,0,0.14))]" />
         </motion.div>
       ) : null}
     </AnimatePresence>

@@ -75,7 +75,7 @@ function FullscreenMedia({ section }: { section: MediaShowcaseSectionType }) {
   };
 
   return (
-    <section ref={sectionRef} className="cinematic-section min-h-screen overflow-hidden pt-[100px]" data-scroll-scene="true">
+    <section ref={sectionRef} className="cinematic-section min-h-screen overflow-hidden pt-[100px] [contain:paint]" data-scroll-scene="true">
       <div className={isHomeCard ? 'absolute inset-x-0 bottom-0 z-0 h-[50vh] overflow-hidden bg-black md:inset-0 md:h-auto' : 'absolute inset-0 z-0'}>
         {hasVideo ? (
           <video
@@ -156,6 +156,8 @@ function FullscreenMedia({ section }: { section: MediaShowcaseSectionType }) {
 
 export default function MediaShowcaseSection({ section }: { section: MediaShowcaseSectionType }) {
   const isPhone = section.variant === 'phone';
+  const isAppVideo = isPhone && section.media?.src?.endsWith('.mp4');
+  const isAppImage = isPhone && section.media?.src === '/images/app-showcase.png';
 
   if (!isPhone) {
     return <FullscreenMedia section={section} />;
@@ -191,11 +193,39 @@ export default function MediaShowcaseSection({ section }: { section: MediaShowca
             ) : null}
           </Reveal>
 
-          <div className="pointer-events-none relative z-0 mx-auto w-[140%] max-w-none -translate-x-[14%] sm:w-[128%] sm:-translate-x-[10%] lg:absolute lg:right-[-4rem] lg:top-1/2 lg:w-[52rem] lg:max-w-none lg:translate-x-0 lg:-translate-y-1/2 xl:right-[-1rem] xl:w-[56rem]">
+          <div className={isAppImage || isAppVideo
+            ? 'pointer-events-none relative z-0 mx-auto w-full max-w-[75rem] lg:absolute lg:right-[-16rem] lg:top-1/2 lg:w-[98rem] lg:max-w-none lg:-translate-y-1/2 lg:translate-x-[100px]'
+            : 'pointer-events-none relative z-0 mx-auto w-full max-w-[28rem] lg:absolute lg:right-[-28rem] lg:top-1/2 lg:w-[100rem] lg:max-w-none lg:translate-x-0 lg:-translate-y-1/2 xl:right-[-34rem] xl:w-[120rem]'}>
             <Reveal delay={0.1}>
-              <div className="absolute inset-x-20 top-14 h-40 rounded-full bg-[#c9a24d]/16 blur-3xl" />
+              {isAppVideo ? (
+                <div className="relative -mx-6 aspect-[3/4] w-[calc(100%+3rem)] overflow-hidden bg-[#000001] sm:mx-0 sm:aspect-[3/4] sm:w-full lg:aspect-[1125/740]">
+                  <video
+                    className="h-full w-full scale-[1.3] object-cover object-center lg:scale-100 lg:object-contain"
+                    autoPlay
+                    muted
+                    playsInline
+                    loop
+                    aria-label={section.media?.alt ?? section.title}
+                  >
+                    <source src={section.media!.src} type="video/mp4" />
+                  </video>
+                </div>
+              ) : isAppImage ? (
+                <div className="relative aspect-[4/5] overflow-hidden lg:aspect-[1125/740]">
+                  <Image
+                    src={section.media!.src!}
+                    alt={section.media?.alt ?? section.title}
+                    fill
+                    unoptimized
+                    className="object-cover object-center lg:object-contain"
+                    sizes="(min-width: 1024px) 1125px, (min-width: 640px) 448px, 100vw"
+                  />
+                </div>
+              ) : (
               <MediaFrame
                 src={section.media?.src}
+                mobileSrc={section.media?.mobileSrc}
+                mobilePoster={section.media?.mobilePoster}
                 poster={section.media?.poster}
                 alt={section.media?.alt ?? section.title}
                 caption={section.media?.caption}
@@ -204,6 +234,7 @@ export default function MediaShowcaseSection({ section }: { section: MediaShowca
                 frameless
                 className="relative max-h-none lg:max-h-none"
               />
+              )}
             </Reveal>
           </div>
         </div>

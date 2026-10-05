@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Container from '@/components/site/ui/Container';
 import Reveal from '@/components/site/ui/Reveal';
 import { compliancePolicies } from '@/lib/compliance/policies';
 
-export const metadata: Metadata = {
-  title: 'Compliance',
-  description:
-    'Central institucional de compliance da Boss Ledger com políticas de privacidade, segurança, governança e anticorrupção.',
-};
+export const metadata: Metadata = createPageMetadata({
+  title: 'Compliance e governança',
+  description: 'Acesse as políticas de privacidade, segurança, governança e anticorrupção da Boss Ledger.',
+});
 
 export default function CompliancePage() {
   return (

@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import { ArrowRight, Clock3 } from 'lucide-react';
 import Container from '@/components/site/ui/Container';
 import Reveal from '@/components/site/ui/Reveal';
 
-export const metadata: Metadata = {
-  title: 'Consultoria Boss',
-  description: 'Consultoria Boss em breve.',
-};
+export const metadata: Metadata = createPageMetadata({
+  title: 'Consultoria financeira',
+  description: 'Conte com uma leitura financeira mais clara para organizar decisões, oportunidades e próximos movimentos.',
+});
 
 export default function ConsultoriaBossPage() {
   return (

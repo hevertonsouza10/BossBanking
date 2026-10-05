@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Container from '@/components/site/ui/Container';
+import { createPageMetadata } from '@/lib/seo/metadata';
 import {
   compliancePolicies,
   getAllComplianceSlugs,
@@ -26,10 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {};
   }
 
-  return {
+  return createPageMetadata({
     title: policy.shortTitle,
     description: policy.description,
-  };
+  });
 }
 
 export default async function CompliancePolicyPage({ params }: Props) {

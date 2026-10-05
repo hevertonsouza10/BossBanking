@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, BriefcaseBusiness, Check, Globe2, ShieldCheck } from 'lucide-react';
 import Reveal from '@/components/site/ui/Reveal';
 import Container from '@/components/site/ui/Container';
+import { createPageMetadata } from '@/lib/seo/metadata';
 
 const pillars = [
   {
@@ -27,11 +28,10 @@ const pillars = [
 
 const benefits = ['Organização', 'Eficiência', 'Redução de risco', 'Visão estratégica'];
 
-export const metadata: Metadata = {
-  title: 'Operações estruturadas',
-  description:
-    'Estruturação financeira estratégica para empresas e investidores com foco em organização patrimonial, eficiência e visão de longo prazo.',
-};
+export const metadata: Metadata = createPageMetadata({
+  title: 'Assessoria financeira',
+  description: 'Assessoria financeira estratégica para empresas e investidores, com estruturação, organização patrimonial e visão de longo prazo.',
+});
 
 export default function AssessoriaBossPage() {
   return (

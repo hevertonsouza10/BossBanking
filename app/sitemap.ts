@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getAllCategories, getAllMarketingSlugs, getAllPosts } from '@/lib/cms/content-repository';
 import { getAllComplianceSlugs } from '@/lib/compliance/policies';
 
-const SITE_URL = process.env.SITE_URL || 'https://www.bossbanking.com.br';
+const SITE_URL = process.env.SITE_URL || 'https://bossledger.com.br';
 
 const STATIC_ROUTES = [
   '/',

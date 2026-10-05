@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import Container from '@/components/site/ui/Container';
 import Reveal from '@/components/site/ui/Reveal';
@@ -16,7 +17,7 @@ const socialChannels = [
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/search/results/all/?keywords=Boss%20Ledger',
+    href: 'https://www.linkedin.com/company/sejabossbank/',
     description: 'Acompanhe a presença institucional da marca na plataforma.',
   },
   {
@@ -31,11 +32,10 @@ const socialChannels = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: 'Notícias Boss',
-  description:
-    'Página temporária da Boss Ledger para acompanhar conteúdos e atualizações enquanto o blog institucional não está disponível.',
-};
+export const metadata: Metadata = createPageMetadata({
+  title: 'Notícias Boss Ledger',
+  description: 'Acompanhe novidades, conteúdos e atualizações da Boss Ledger sobre finanças, negócios e tecnologia.',
+});
 
 export default function NoticiasBossPage() {
   return (

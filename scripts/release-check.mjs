@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const rootDir = process.cwd();
-const buildDirCandidates = ['.next-build', '.next'];
+const buildDirCandidates = ['.next'];
 const requiredRoutes = [
   '/',
   '/operacoes-estruturadas',

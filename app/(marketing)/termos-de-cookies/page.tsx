@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import ManageCookiesButton from '@/components/site/layout/ManageCookiesButton';
@@ -23,11 +24,10 @@ const cookieTopics = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: 'Termos de Cookies',
-  description:
-    'Informações sobre uso de cookies, finalidade, categorias aplicadas e referência às políticas de privacidade da Boss Ledger.',
-};
+export const metadata: Metadata = createPageMetadata({
+  title: 'Termos de cookies',
+  description: 'Entenda como a Boss Ledger utiliza cookies, quais são suas finalidades e como gerenciar suas preferências.',
+});
 
 export default function CookieTermsPage() {
   return (

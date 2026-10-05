@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/seo/metadata';
 import Container from '@/components/site/ui/Container';
 import Reveal from '@/components/site/ui/Reveal';
 
@@ -25,11 +26,10 @@ const securityTips = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: 'Segurança',
-  description:
-    'Boas práticas de segurança para proteger informações e operações no uso diário com clareza e responsabilidade.',
-};
+export const metadata: Metadata = createPageMetadata({
+  title: 'Segurança financeira',
+  description: 'Boas práticas para proteger informações, acessos e operações no uso diário dos seus serviços financeiros.',
+});
 
 export default function DicasDeSegurancaPage() {
   return (

@@ -1,13 +1,12 @@
 'use client';
 
-import { Component, type ErrorInfo, type ReactNode, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import Spline from '@splinetool/react-spline';
-import type { Application } from '@splinetool/runtime';
-
 type MediaFrameProps = {
   src?: string;
   poster?: string;
+  mobileSrc?: string;
+  mobilePoster?: string;
   alt: string;
   caption?: string;
   ratio?: 'video' | 'square' | 'portrait' | 'wide';
@@ -23,35 +22,11 @@ const ratioMap = {
   wide: 'aspect-[16/7]',
 };
 
-class SplineErrorBoundary extends Component<
-  { children: ReactNode; onError: () => void },
-  { hasError: boolean }
-> {
-  constructor(props: { children: ReactNode; onError: () => void }) {
-    super(props);
-    this.state = { hasError: false };
-  }
-
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-
-  componentDidCatch(_error: Error, _errorInfo: ErrorInfo) {
-    this.props.onError();
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return null;
-    }
-
-    return this.props.children;
-  }
-}
-
 export default function MediaFrame({
   src,
   poster,
+  mobileSrc,
+  mobilePoster,
   alt,
   caption,
   ratio = 'video',
@@ -60,148 +35,80 @@ export default function MediaFrame({
   frameless = false,
 }: MediaFrameProps) {
   const frameRef = useRef<HTMLElement | null>(null);
-  const splineAppRef = useRef<Application | null>(null);
-  const isSplineNearViewportRef = useRef(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const isVideo = !!src && src.endsWith('.mp4');
-  const isSplineScene = !!src && src.endsWith('.splinecode');
-  const [shouldRenderSpline, setShouldRenderSpline] = useState(false);
-  const [isSplineReady, setIsSplineReady] = useState(false);
-  const [hasSplineError, setHasSplineError] = useState(false);
   const figureClassName = frameless
     ? className
     : `luxury-outline glass-panel overflow-hidden rounded-[2.2rem] ${className}`;
 
   useEffect(() => {
-    if (!isSplineScene || !frameRef.current) {
-      return;
-    }
+    const video = videoRef.current;
+    if (!isVideo || !video) return;
 
-    const node = frameRef.current;
-    const preloadObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) {
-          return;
+    const mobile = window.matchMedia('(max-width: 1023px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let nearViewport = false;
+    let visible = false;
+    const syncPlayback = () => {
+      if (nearViewport && !reducedMotion.matches) {
+        const nextSrc = mobile.matches && mobileSrc ? mobileSrc : src!;
+        if (video.getAttribute('src') !== nextSrc) {
+          video.src = nextSrc;
+          video.load();
         }
-
-        setShouldRenderSpline(true);
-        preloadObserver.unobserve(node);
-      },
-      {
-        rootMargin: '1200px 0px',
-        threshold: 0,
-      },
-    );
-
-    const playbackObserver = new IntersectionObserver(
-      ([entry]) => {
-        isSplineNearViewportRef.current = entry.isIntersecting;
-
-        if (!splineAppRef.current) {
-          return;
-        }
-
-        if (entry.isIntersecting) {
-          splineAppRef.current.play();
-        } else {
-          splineAppRef.current.stop();
-        }
-      },
-      {
-        rootMargin: '160px 0px',
-        threshold: 0,
-      },
-    );
-
-    preloadObserver.observe(node);
-    playbackObserver.observe(node);
-
+      }
+      if (visible && !document.hidden && !reducedMotion.matches) {
+        void video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+    const syncMedia = () => {
+      video.poster = (mobile.matches && mobilePoster ? mobilePoster : poster) ?? '';
+      syncPlayback();
+    };
+    const preloadObserver = new IntersectionObserver(([entry]) => {
+      nearViewport = entry.isIntersecting;
+      syncPlayback();
+    }, { rootMargin: '300px 0px' });
+    const playbackObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) nearViewport = true;
+      syncPlayback();
+    });
+    syncMedia();
+    preloadObserver.observe(video);
+    playbackObserver.observe(video);
+    mobile.addEventListener('change', syncMedia);
+    reducedMotion.addEventListener('change', syncPlayback);
+    document.addEventListener('visibilitychange', syncPlayback);
     return () => {
       preloadObserver.disconnect();
       playbackObserver.disconnect();
-      splineAppRef.current = null;
+      mobile.removeEventListener('change', syncMedia);
+      reducedMotion.removeEventListener('change', syncPlayback);
+      document.removeEventListener('visibilitychange', syncPlayback);
+      video.pause();
     };
-  }, [isSplineScene]);
-
-  useEffect(() => {
-    if (!isSplineScene || !shouldRenderSpline) {
-      setIsSplineReady(false);
-      return undefined;
-    }
-
-    if (hasSplineError) {
-      return undefined;
-    }
-
-    const fallbackTimer = window.setTimeout(() => setIsSplineReady(true), 2200);
-
-    return () => {
-      window.clearTimeout(fallbackTimer);
-    };
-  }, [hasSplineError, isSplineScene, shouldRenderSpline]);
-
-  useEffect(() => {
-    if (!isSplineScene || !shouldRenderSpline) {
-      return;
-    }
-
-    setHasSplineError(false);
-  }, [isSplineScene, shouldRenderSpline]);
+  }, [isVideo, src, mobileSrc, poster, mobilePoster]);
 
   return (
     <figure ref={frameRef} className={figureClassName}>
       <div
-        className={`relative ${ratioMap[ratio]} ${frameless ? 'bg-transparent' : 'bg-[radial-gradient(circle_at_top,rgba(201,162,77,0.18),transparent_35%),linear-gradient(180deg,#121212,#050505)]'}`}
+        className={`relative ${mobileSrc ? 'aspect-[1250/1920] lg:aspect-video' : ratioMap[ratio]} ${frameless ? 'bg-transparent' : 'bg-[radial-gradient(circle_at_top,rgba(201,162,77,0.18),transparent_35%),linear-gradient(180deg,#121212,#050505)]'}`}
       >
-        {isSplineScene && poster ? (
-          <div className={`absolute inset-0 transition-opacity duration-500 ${isSplineReady && !hasSplineError ? 'opacity-0' : 'opacity-100'}`}>
-            <Image
-              src={poster}
-              alt={alt}
-              fill
-              className="scale-[1.38] object-contain object-center"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              priority={false}
-            />
-          </div>
-        ) : null}
         {src ? (
           isVideo ? (
             <video
-              className="h-full w-full object-cover"
-              autoPlay
+              ref={videoRef}
+              className="h-full w-full object-contain"
+              preload="none"
               muted
               loop
               playsInline
               poster={poster}
               aria-label={alt}
-            >
-              <source src={src} type="video/mp4" />
-            </video>
-          ) : isSplineScene && shouldRenderSpline && !hasSplineError ? (
-            <div
-              className={`h-full w-full transition-opacity duration-500 ${isSplineReady ? 'opacity-100' : 'opacity-0'} ${frameless ? 'bg-transparent' : 'bg-[radial-gradient(circle_at_top,rgba(201,162,77,0.12),transparent_36%),linear-gradient(180deg,#111,#060606)]'}`}
-            >
-              <SplineErrorBoundary
-                onError={() => {
-                  setHasSplineError(true);
-                  setIsSplineReady(false);
-                }}
-              >
-                <Spline
-                  scene={src}
-                  onLoad={(application) => {
-                    splineAppRef.current = application;
-                    setIsSplineReady(true);
-
-                    if (!isSplineNearViewportRef.current) {
-                      application.stop();
-                    }
-                  }}
-                />
-              </SplineErrorBoundary>
-            </div>
-          ) : isSplineScene ? (
-            <div className="h-full w-full bg-transparent" />
+            />
           ) : (
             <Image src={src} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
           )
@@ -213,16 +120,6 @@ export default function MediaFrame({
             </div>
           </div>
         )}
-        {isSplineScene && shouldRenderSpline && !isSplineReady ? (
-          <div className="pointer-events-none absolute inset-0 flex items-end justify-center pb-10">
-            <div className="soft-glass-pill relative flex items-center gap-3 rounded-full px-4 py-3">
-              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#ddb25f]" />
-              <span className="text-[0.62rem] uppercase tracking-[0.22em] text-white/72">
-                {hasSplineError ? 'Visual do app indisponível' : 'Carregando app 3D'}
-              </span>
-            </div>
-          </div>
-        ) : null}
         {!frameless ? <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-white/5" /> : null}
         {!frameless ? (
           <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />

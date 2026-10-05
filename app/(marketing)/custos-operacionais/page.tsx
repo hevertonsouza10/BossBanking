@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/seo/metadata';
 import Container from '@/components/site/ui/Container';
 import Reveal from '@/components/site/ui/Reveal';
 
@@ -74,11 +75,10 @@ const zeroFeeItems = [
   'Consulta de extrato digital',
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Custos operacionais',
-  description:
-    'Página institucional da Boss Ledger com estrutura de custos de conta, taxas e serviços apresentada de forma clara.',
-};
+  description: 'Consulte custos de conta, taxas e serviços da Boss Ledger com transparência para planejar sua operação.',
+});
 
 export default function CustosOperacionaisPage() {
   return (

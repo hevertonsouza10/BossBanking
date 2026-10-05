@@ -54,28 +54,8 @@ function normalizeFileToken(value: string) {
     .toLowerCase();
 }
 
-async function resolvePoliciesDirectory() {
-  const libDir = path.join(process.cwd(), 'lib');
-  const entries = await readdir(libDir, { withFileTypes: true });
-  const matchedDirectory = entries.find(
-    (entry) => entry.isDirectory() && normalizeFileToken(entry.name) === 'politicas',
-  );
-
-  if (!matchedDirectory) {
-    return null;
-  }
-
-  return path.join(libDir, matchedDirectory.name);
-}
-
-async function resolvePolicyFilePath(fileName: string) {
-  const policiesDirectory = await resolvePoliciesDirectory();
-
-  if (!policiesDirectory) {
-    return null;
-  }
-
-  const entries = await readdir(policiesDirectory, { withFileTypes: true });
+async function resolvePolicyFileName(fileName: string) {
+  const entries = await readdir(path.join(process.cwd(), 'lib', 'Políticas'), { withFileTypes: true });
   const target = normalizeFileToken(fileName);
   const matchedFile = entries.find(
     (entry) => entry.isFile() && normalizeFileToken(entry.name) === target,
@@ -85,7 +65,7 @@ async function resolvePolicyFilePath(fileName: string) {
     return null;
   }
 
-  return path.join(policiesDirectory, matchedFile.name);
+  return matchedFile.name;
 }
 
 export function getAllComplianceSlugs() {
@@ -103,13 +83,13 @@ export async function getCompliancePolicyContent(slug: string) {
     return null;
   }
 
-  const filePath = await resolvePolicyFilePath(policy.fileName);
+  const fileName = await resolvePolicyFileName(policy.fileName);
 
-  if (!filePath) {
+  if (!fileName) {
     return null;
   }
 
-  const rawContent = await readFile(filePath, 'utf8');
+  const rawContent = await readFile(path.join(process.cwd(), 'lib', 'Políticas', fileName), 'utf8');
   const normalizedContent = rawContent
     .replace(/\u200b/g, '')
     .replace(/\r\n/g, '\n')

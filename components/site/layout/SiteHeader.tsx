@@ -27,16 +27,16 @@ const navigationGroups: MenuGroup[] = [
   {
     label: 'Sobre',
     items: [
-      { label: 'Conheça o BOSS', href: '/conheca-nossa-agencia' },
+      { label: 'Conheça o Boss', href: '/conheca-nossa-agencia' },
+      { label: 'Executivos', href: '/executivos' },
       { label: 'Notícias Boss', href: '/noticias-boss' },
-      { label: 'Compliance', href: '/compliance' },
-      { label: 'Termos de Cookies', href: '/termos-de-cookies' },
     ],
   },
   {
     label: 'Produtos',
     items: [
       { label: 'Operações estruturadas', href: '/operacoes-estruturadas' },
+      { label: 'Empréstimos & créditos', href: '/solicitacoes-de-credito' },
       { label: 'Cartões', href: '#', disabled: true, badge: 'Em breve' },
       { label: 'Consultoria Boss', href: '#', disabled: true, badge: 'Em breve' },
     ],
@@ -53,9 +53,16 @@ const navigationGroups: MenuGroup[] = [
     label: 'Notícias',
     href: '/noticias-boss',
   },
+  {
+    label: 'Governança',
+    items: [
+      { label: 'Compliance', href: '/compliance' },
+      { label: 'Termos de Cookies', href: '/termos-de-cookies' },
+    ],
+  },
 ];
 
-const PRIMARY_DOMAIN_URL = 'https://www.bossbanking.com.br';
+const PRIMARY_DOMAIN_URL = '/';
 
 function NavItemLink({
   item,

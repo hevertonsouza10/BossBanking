@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import {
   AlertTriangle,
@@ -91,11 +92,10 @@ const advisorySteps = [
   'Acompanhamento consultivo com profundidade técnica e visão executiva',
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Operações estruturadas',
-  description:
-    'Operações estruturadas com profundidade técnica e leitura estratégica para holdings, offshores e organização patrimonial.',
-};
+  description: 'Estruturas financeiras e patrimoniais para holdings, offshores e empresas que exigem visão estratégica.',
+});
 
 export default function OperacoesEstruturadasPage() {
   return (

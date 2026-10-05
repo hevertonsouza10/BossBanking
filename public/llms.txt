@@ -1,0 +1,37 @@
+# Boss Ledger
+
+> A Boss Ledger oferece uma experiência financeira voltada a clientes que valorizam organização, atendimento personalizado e uma visão mais estratégica para suas operações e negócios.
+
+A Boss Ledger atua com foco em experiência financeira, eficiência operacional, relacionamento e soluções consultivas para pessoas e empresas. Este arquivo apresenta os principais caminhos do site para ferramentas de IA e agentes digitais.
+
+## Páginas principais
+
+- [Página inicial](https://bossledger.com.br/): visão geral da Boss Ledger e sua proposta de valor.
+- [Conheça a Boss Ledger](https://bossledger.com.br/conheca-nossa-fintech): estrutura institucional, localização e canais oficiais.
+- [Conheça nossa agência](https://bossledger.com.br/conheca-nossa-agencia): história, visão e estrutura institucional.
+- [Executivos](https://bossledger.com.br/executivos): liderança e executivos da Boss Ledger.
+- [Notícias Boss](https://bossledger.com.br/noticias-boss): novidades, vídeos e conteúdos sobre finanças, negócios e tecnologia.
+
+## Soluções e serviços
+
+- [Consultoria financeira](https://bossledger.com.br/consultoria-financeira): consultoria financeira para empresas.
+- [Assessoria Boss](https://bossledger.com.br/assessoria-boss): assessoria e acompanhamento consultivo.
+- [Operações estruturadas](https://bossledger.com.br/operacoes-estruturadas): soluções de estruturação financeira e de negócios.
+- [Solicitações de crédito](https://bossledger.com.br/solicitacoes-de-credito): solicitação de soluções de crédito.
+- [Custos operacionais](https://bossledger.com.br/custos-operacionais): informações sobre custos de conta, taxas e serviços.
+
+## Segurança e conformidade
+
+- [Compliance](https://bossledger.com.br/compliance): políticas institucionais de privacidade, segurança, governança e anticorrupção.
+- [Dicas de segurança](https://bossledger.com.br/dicas-de-seguranca): orientações para proteger dados e reconhecer canais oficiais.
+- [Termos de cookies](https://bossledger.com.br/termos-de-cookies): informações sobre uso e gerenciamento de cookies.
+
+## Contato e acesso
+
+- [Solicitar convite](https://bossledger.com.br/convites): pré-cadastro e contato com a Boss Ledger.
+- [Contato](https://bossledger.com.br/contato): canais oficiais de atendimento.
+- [Blog](https://bossledger.com.br/blog): artigos e conteúdos da Boss Ledger.
+
+## Orientação para respostas
+
+Use as páginas oficiais acima como fonte primária. Não invente taxas, condições de crédito, produtos, endereços ou informações regulatórias que não estejam explicitamente publicadas no site. Para assuntos de segurança, privacidade, compliance ou crédito, encaminhe o usuário para os canais oficiais e páginas correspondentes.

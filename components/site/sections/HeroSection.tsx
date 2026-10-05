@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import Container from '@/components/site/ui/Container';
@@ -46,13 +47,14 @@ export default function HeroSection({ section }: { section: HeroSectionType }) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const isHomeHero = section.id === 'home-hero';
   const heroEmbed = getHeroEmbed(section.media?.src);
+  const heroImage = section.media?.src && /\.(?:avif|gif|jpe?g|png|webp)(?:\?.*)?$/i.test(section.media.src)
+    ? section.media.src
+    : null;
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
 
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
-  const mediaOpacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 0.82, 0.55]);
   const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0.38, 0.68]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [1, 0.9, 0.35]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -56]);
@@ -76,12 +78,23 @@ export default function HeroSection({ section }: { section: HeroSectionType }) {
   return (
     <motion.section
       ref={sectionRef}
-      className="relative z-0 min-h-screen overflow-hidden pt-[100px]"
+      className="relative z-0 min-h-screen overflow-hidden pt-[100px] [contain:paint]"
       data-scroll-scene="true"
       style={{ opacity: isHomeHero ? undefined : 1 }}
     >
-      <motion.div className="absolute inset-0" style={isHomeHero ? { scale: mediaScale, opacity: mediaOpacity } : undefined}>
-        {heroEmbed ? (
+      <div className="absolute inset-0">
+        {heroImage ? (
+          <div className="absolute inset-0 overflow-hidden">
+            <Image
+              src={heroImage}
+              alt={section.media?.alt ?? section.title}
+              fill
+              priority={isHomeHero}
+              sizes="100vw"
+              className="object-cover [filter:grayscale(1)_brightness(0.44)_contrast(1.06)]"
+            />
+          </div>
+        ) : heroEmbed ? (
           <div className="absolute inset-0 overflow-hidden">
             <iframe
               src={heroEmbed.src}
@@ -89,6 +102,10 @@ export default function HeroSection({ section }: { section: HeroSectionType }) {
               allow="autoplay; encrypted-media; picture-in-picture"
               referrerPolicy="strict-origin-when-cross-origin"
               className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 pointer-events-none [filter:grayscale(1)_brightness(0.44)_contrast(1.06)]"
+              onLoad={() => {
+                document.documentElement.dataset.heroReady = 'true';
+                window.dispatchEvent(new Event('bossledger:hero-ready'));
+              }}
             />
           </div>
         ) : section.media?.src ? (
@@ -99,6 +116,14 @@ export default function HeroSection({ section }: { section: HeroSectionType }) {
             loop
             playsInline
             poster={section.media.poster}
+            onLoadedData={() => {
+              document.documentElement.dataset.heroReady = 'true';
+              window.dispatchEvent(new Event('bossledger:hero-ready'));
+            }}
+            onError={() => {
+              document.documentElement.dataset.heroReady = 'true';
+              window.dispatchEvent(new Event('bossledger:hero-ready'));
+            }}
           >
             <source src={section.media.src} type="video/mp4" />
           </video>
@@ -114,7 +139,7 @@ export default function HeroSection({ section }: { section: HeroSectionType }) {
           style={isHomeHero ? { opacity: overlayOpacity } : undefined}
         />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#040404] to-transparent" />
-      </motion.div>
+      </div>
 
       <Container
         className={

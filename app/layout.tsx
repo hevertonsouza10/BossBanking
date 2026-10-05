@@ -19,23 +19,27 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL || 'https://www.bossbanking.com.br'),
+  metadataBase: new URL(process.env.SITE_URL || 'https://bossledger.com.br'),
   applicationName: 'Boss Ledger',
+  robots: { index: true, follow: true },
   title: {
-    default: 'Boss Ledger | Agência para empresas',
+    default: 'Boss Ledger | Inovação e agilidade para acelerar sua empresa',
     template: '%s | Boss Ledger',
   },
   description:
-    'A Boss Ledger é uma agência com soluções financeiras, cartões, benefícios e inteligência para empresas.',
+    'Soluções financeiras, crédito, conta e inteligência para apoiar o crescimento e a operação de empresas.',
   icons: {
     icon: '/brand/logo%20simples.svg',
     shortcut: '/brand/logo%20simples.svg',
     apple: '/brand/logo%20simples.svg',
   },
   openGraph: {
-    title: 'Boss Ledger | Agência para empresas',
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: 'Boss Ledger',
+    title: 'Boss Ledger | Inovação e agilidade para acelerar sua empresa',
     description:
-      'A Boss Ledger é uma agência com soluções financeiras, cartões, benefícios e inteligência para empresas.',
+      'Soluções financeiras, crédito, conta e inteligência para apoiar o crescimento e a operação de empresas.',
     images: [
       {
         url: '/brand/boss-ledger-logo.svg',
@@ -45,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'Boss Ledger | Agência para empresas',
+    title: 'Boss Ledger | Inovação e agilidade para acelerar sua empresa',
     description:
-      'A Boss Ledger é uma agência com soluções financeiras, cartões, benefícios e inteligência para empresas.',
+      'Soluções financeiras, crédito, conta e inteligência para apoiar o crescimento e a operação de empresas.',
     images: ['/brand/boss-ledger-logo.svg'],
   },
 };
@@ -58,7 +62,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${dmSans.variable}`}>
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${inter.variable} ${dmSans.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://player.vimeo.com" />
+        <link rel="preconnect" href="https://f.vimeocdn.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://player.vimeo.com" />
+        <link rel="dns-prefetch" href="https://f.vimeocdn.com" />
+      </head>
       <body className="bg-obsidian text-white antialiased">
         <svg
           aria-hidden="true"

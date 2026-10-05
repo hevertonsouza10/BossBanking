@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import Container from '@/components/site/ui/Container';
 import Reveal from '@/components/site/ui/Reveal';
@@ -11,11 +12,10 @@ const addressLines = [
 const mapEmbedSrc =
   'https://www.google.com/maps?q=Av.%20Whilhelm%20Rotermund%20124%2C%20Morro%20do%20Espelho%2C%20Sao%20Leopoldo%20RS%2C%2093030-135&z=16&output=embed';
 
-export const metadata: Metadata = {
-  title: 'Conheça nossa agência',
-  description:
-    'Conheça a estrutura institucional da Boss Ledger, nossa localização e os canais oficiais de contato.',
-};
+export const metadata: Metadata = createPageMetadata({
+  title: 'Conheça a Boss Ledger',
+  description: 'Conheça a estrutura institucional da Boss Ledger, nossa localização e os canais oficiais de contato.',
+});
 
 export default function ConhecaNossaAgenciaPage() {
   return (

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 
 const COOKIE_CONSENT_KEY = 'bossledger_cookie_consent';
 const COOKIE_CONSENT_EVENT = 'bossledger:cookie-consent-changed';
+const PRELOADER_FINISHED_EVENT = 'bossledger:preloader-finished';
 
 declare global {
   var CBM:
@@ -21,6 +22,7 @@ declare global {
 export default function ChatbotMaker() {
   useEffect(() => {
     let hasStarted = false;
+    let isPreloaderFinished = document.documentElement.dataset.preloaderDone === 'true';
 
     const startChat = () => {
       if (typeof CBM === 'undefined' || hasStarted) {
@@ -59,6 +61,10 @@ export default function ChatbotMaker() {
     };
 
     const enableChatWhenAllowed = () => {
+      if (!isPreloaderFinished) {
+        return;
+      }
+
       if (window.localStorage.getItem(COOKIE_CONSENT_KEY) !== 'accepted') {
         return;
       }
@@ -78,11 +84,22 @@ export default function ChatbotMaker() {
       injectScript();
     };
 
-    enableChatWhenAllowed();
+    const handlePreloaderFinished = () => {
+      isPreloaderFinished = true;
+      const idleCallback = window.requestIdleCallback ?? ((callback: IdleRequestCallback) => window.setTimeout(callback, 1));
+      idleCallback(enableChatWhenAllowed);
+    };
+
+    if (isPreloaderFinished) {
+      handlePreloaderFinished();
+    }
+
     window.addEventListener(COOKIE_CONSENT_EVENT, enableChatWhenAllowed);
+    window.addEventListener(PRELOADER_FINISHED_EVENT, handlePreloaderFinished, { once: true });
 
     return () => {
       window.removeEventListener(COOKIE_CONSENT_EVENT, enableChatWhenAllowed);
+      window.removeEventListener(PRELOADER_FINISHED_EVENT, handlePreloaderFinished);
     };
   }, []);
 

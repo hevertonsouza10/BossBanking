@@ -1,6 +1,7 @@
 'use client';
 
 import { Handshake } from 'lucide-react';
+import Link from 'next/link';
 import Container from '@/components/site/ui/Container';
 import Reveal from '@/components/site/ui/Reveal';
 import SectionHeading from '@/components/site/ui/SectionHeading';
@@ -51,12 +52,12 @@ export default function TestimonialProofSection({ section }: { section: Testimon
             {!hasQuoteContent ? (
               <div className="space-y-4 pt-1">
                 <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-                  <a
+                  <Link
                     href="/contato"
                     className="lux-button lux-button-gold px-6 text-[0.64rem]"
                   >
                     Entrar em contato
-                  </a>
+                  </Link>
                 </div>
               </div>
             ) : null}

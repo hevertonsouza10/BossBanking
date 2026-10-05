@@ -1,6 +1,8 @@
 export type MediaAsset = {
   src?: string;
   poster?: string;
+  mobileSrc?: string;
+  mobilePoster?: string;
   alt: string;
   caption?: string;
   ratio?: 'video' | 'square' | 'portrait' | 'wide';

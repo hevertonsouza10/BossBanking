@@ -147,17 +147,62 @@ function XGoldIcon({ className }: FooterIconProps) {
 }
 
 const navigationLinks = [
-  { label: 'Sobre', href: '#' },
-  { label: 'Produtos', href: '#' },
-  { label: 'Dúvidas', href: '#' },
+  { label: 'Sobre', href: '/conheca-nossa-agencia' },
+  { label: 'Executivos', href: '/executivos' },
+  { label: 'Produtos', href: '/operacoes-estruturadas' },
+  { label: 'Empréstimos & créditos', href: '/solicitacoes-de-credito' },
+  { label: 'Dúvidas', href: '/contato' },
   { label: 'Notícias', href: '/noticias-boss' },
 ];
 
+
+function TikTokGoldIcon({ className }: FooterIconProps) {
+  return (
+    <GoldIconFrame className={className} gradientId="footer-tiktok">
+      {(fill) => (
+        <path
+          d="M14.45 4.2h2.45c.26 1.65 1.15 2.72 2.7 3.2v2.55a6.8 6.8 0 0 1-2.7-.84v5.05a5.6 5.6 0 1 1-4.7-5.53v2.64a2.85 2.85 0 1 0 2.25 2.78V4.2Z"
+          fill={fill}
+        />
+      )}
+    </GoldIconFrame>
+  );
+}
+
+function YouTubeGoldIcon({ className }: FooterIconProps) {
+  return (
+    <GoldIconFrame className={className} gradientId="footer-youtube">
+      {(fill) => (
+        <>
+          <rect x="3" y="5.5" width="18" height="13" rx="4" fill={fill} />
+          <path d="m10.2 9 5.2 3.5-5.2 3.5V9Z" fill="#0b0b0c" opacity="0.86" />
+        </>
+      )}
+    </GoldIconFrame>
+  );
+}
+
+function LinkedInGoldIcon({ className }: FooterIconProps) {
+  return (
+    <GoldIconFrame className={className} gradientId="footer-linkedin">
+      {(fill) => (
+        <>
+          <rect x="3" y="3" width="18" height="18" rx="3.5" fill={fill} />
+          <circle cx="8" cy="8" r="1.25" fill="#0b0b0c" />
+          <path d="M6.8 10.2h2.4V17H6.8v-6.8Zm4 0h2.3v.93c.62-.75 1.42-1.2 2.55-1.2 2.08 0 3.55 1.34 3.55 4.2V17h-2.4v-2.55c0-1.24-.45-2.08-1.58-2.08-1.1 0-1.62.75-1.62 2.08V17h-2.4v-6.8Z" fill="#0b0b0c" opacity="0.86" />
+        </>
+      )}
+    </GoldIconFrame>
+  );
+}
 const socialLinks = [
   { label: 'WhatsApp', href: 'https://wa.me/555121659459', icon: WhatsAppGoldIcon },
   { label: 'Facebook', href: 'https://www.facebook.com/sejabossbank/', icon: FacebookGoldIcon },
   { label: 'Instagram', href: 'https://www.instagram.com/sejabossbank', icon: InstagramGoldIcon },
   { label: 'X', href: 'https://x.com/sejabossbank', icon: XGoldIcon },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@sejabossbank', icon: TikTokGoldIcon },
+  { label: 'YouTube', href: 'https://www.youtube.com/@sejabossbank', icon: YouTubeGoldIcon },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/sejabossbank/', icon: LinkedInGoldIcon },
 ];
 
 const policyLinks = [
@@ -272,7 +317,7 @@ export default function SiteFooter() {
 
               <div className="space-y-2.5 pt-0.5">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#ddb25f]">Redes sociais</p>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="grid max-w-[13rem] grid-cols-4 gap-2.5">
                   {socialLinks.map((item) => {
                     const Icon = item.icon;
 

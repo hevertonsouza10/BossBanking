@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import BlogIndex from '@/components/site/sections/BlogIndex';
+import { createPageMetadata } from '@/lib/seo/metadata';
 import { getAllCategories, getCategoryBySlug, getPostsByCategorySlug } from '@/lib/cms/content-repository';
 
 type Props = {
@@ -16,10 +17,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const category = await getCategoryBySlug(slug);
   return category
-    ? {
-        title: `Categoria: ${category.name}`,
+    ? createPageMetadata({
+        title: `Conteúdos de ${category.name}`,
         description: category.description,
-      }
+      })
     : {};
 }
 

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar convite</title>
+    <link rel="stylesheet" href="css.css">
+  </head>
+  <body>
+    <section class="invite-section">
+      <div class="invite-bg"></div>
+
+      <div class="invite-container">
+        <div class="invite-grid">
+          <div class="invite-copy">
+            <div class="invite-eyebrow">
+              <span></span>
+              Pré-cadastro
+            </div>
+
+            <h2>Solicite seu convite</h2>
+
+            <p class="invite-subtitle">Atendimento premium para empresas</p>
+
+            <p class="invite-description">
+              Preencha seus dados para iniciar seu pré-cadastro. Nossa equipe entrará
+              em contato para conhecer melhor o seu perfil e apresentar os próximos passos.
+            </p>
+
+            <div class="subject-pill">
+              <span>Assunto fixo</span>
+              <strong>Solicitação de convite</strong>
+            </div>
+          </div>
+
+          <div class="form-shell">
+            <div class="form-panel">
+              <form class="invite-form" action="#" method="post">
+                <div class="honeypot" aria-hidden="true">
+                  <label for="website">Website</label>
+                  <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Nome completo</span>
+                    <input type="text" name="name" autocomplete="name" required>
+                  </label>
+
+                  <label class="field">
+                    <span>E-mail</span>
+                    <input type="email" name="email" autocomplete="email" required>
+                  </label>
+
+                  <label class="field">
+                    <span>Telefone / WhatsApp</span>
+                    <input type="tel" name="phone" autocomplete="tel" required>
+                  </label>
+
+                  <label class="field">
+                    <span>Empresa ou negócio</span>
+                    <input type="text" name="company" autocomplete="organization" required>
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>Mensagem</span>
+                  <textarea
+                    name="message"
+                    rows="6"
+                    placeholder="Conte brevemente o que você busca para sua empresa."
+                    required
+                  ></textarea>
+                </label>
+
+                <button class="lux-button" type="submit">
+                  Solicitar convite
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

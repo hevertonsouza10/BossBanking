@@ -22,6 +22,15 @@ const nextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      // Enable only after the new domain has working DNS and HTTPS.
+      ...(process.env.ENABLE_DOMAIN_REDIRECTS === 'true'
+        ? ['bossbanking.com.br', 'www.bossbanking.com.br', 'www.bossledger.com.br'].map((host) => ({
+            source: '/:path*',
+            has: [{ type: 'host', value: host.replaceAll('.', '\\.') }],
+            destination: 'https://bossledger.com.br/:path*',
+            permanent: true,
+          }))
+        : []),
       {
         source: '/home',
         destination: '/',

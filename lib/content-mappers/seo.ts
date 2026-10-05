@@ -1,26 +1,11 @@
 import type { Metadata } from 'next';
 import type { BlogPost, Page } from '@/lib/cms/types';
+import { createPageMetadata } from '@/lib/seo/metadata';
 
 export function mapPageToSeo(page: Page): Metadata {
-  return {
-    title: page.seo.title,
-    description: page.seo.description,
-    openGraph: {
-      title: page.seo.title,
-      description: page.seo.description,
-      type: 'website',
-    },
-  };
+  return createPageMetadata({ title: page.seo.title, description: page.seo.description });
 }
 
 export function mapPostToSeo(post: BlogPost): Metadata {
-  return {
-    title: post.seo.title,
-    description: post.seo.description,
-    openGraph: {
-      title: post.seo.title,
-      description: post.seo.description,
-      type: 'article',
-    },
-  };
+  return createPageMetadata({ title: post.seo.title, description: post.seo.description, type: 'article' });
 }

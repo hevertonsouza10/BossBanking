@@ -30,8 +30,8 @@ export const marketingPages: Page[] = [
     summary: 'Home cinematográfica com vídeo humano, manifesto, app, benefícios, cartão e vídeo conceito.',
     navigationLabel: 'Início',
     seo: {
-      title: 'Boss Ledger | Plataforma Financeira Premium',
-      description: 'Uma home premium com linguagem de luxo, tecnologia e narrativa visual.',
+      title: 'Inovação e agilidade para acelerar sua empresa',
+      description: 'Soluções financeiras, crédito, conta e inteligência para apoiar o crescimento e a operação de empresas.',
     },
     sections: [
       {
@@ -66,9 +66,8 @@ export const marketingPages: Page[] = [
         eyebrow: 'Aplicativo',
         title: 'Um aplicativo fácil de usar, uma estrutura com segurança dobrada.',
         media: {
-          src: 'https://prod.spline.design/x5wn5bZMT-Kfm7MB/scene.splinecode',
-          poster: '/images/Free iPhone 16 Pro Mockup@1-1707x811 (1).png',
-          alt: 'Visual do aplicativo Boss Ledger',
+          src: '/videos/frame_0001.mp4',
+          alt: 'Vídeo do aplicativo Boss Ledger',
           caption: 'Boss Ledger App',
           ratio: 'portrait',
           fallbackLabel: 'Aplicativo',
@@ -144,13 +143,6 @@ export const marketingPages: Page[] = [
             name: 'Rogerio Longhi',
             role: 'Google • 3 anos atrás',
             quote: 'Ótimo atendimento, muito profissional e atencioso.',
-            rating: 5,
-          },
-          {
-            name: 'Nara Romeu',
-            role: 'Google • Editado 3 anos atrás',
-            quote:
-              'Atendimento excelente! O Dr. Eduardo é muito atencioso e um profissional competente. Sempre que entrei em contato, fui atendida logo e com muita paciência para sanar minhas dúvidas e incertezas. Recomendo a Bosqueroli Assessoria e Consultoria!',
             rating: 5,
           },
           {
@@ -260,7 +252,7 @@ export const marketingPages: Page[] = [
     navigationLabel: 'Conta global',
     seo: {
       title: 'Conta Global',
-      description: 'Página preparada para crescer com CMS e narrativa premium.',
+      description: 'Conta e soluções financeiras para movimentar seus negócios com praticidade, segurança e visão internacional.',
     },
     sections: [
       {
@@ -306,7 +298,7 @@ export const marketingPages: Page[] = [
     navigationLabel: 'Cartão Black',
     seo: {
       title: 'Cartão Black',
-      description: 'Página do cartão premium com suporte a mídia cinematográfica.',
+      description: 'Um cartão premium com benefícios, praticidade e uma experiência alinhada ao seu estilo de vida.',
     },
     sections: [
       {
@@ -337,8 +329,8 @@ export const marketingPages: Page[] = [
     summary: 'Página institucional para ofertas B2B.',
     navigationLabel: 'Para empresas',
     seo: {
-      title: 'Para Empresas',
-      description: 'Página institucional B2B construída sobre o mesmo sistema de blocos.',
+      title: 'Soluções financeiras para empresas',
+      description: 'Estratégias, crédito, conta e serviços financeiros para apoiar o crescimento e a operação da sua empresa.',
     },
     sections: [
       {
@@ -357,8 +349,8 @@ export const marketingPages: Page[] = [
     summary: 'Página de benefícios.',
     navigationLabel: 'Benefícios',
     seo: {
-      title: 'Benefícios',
-      description: 'Página institucional para benefícios e vantagens do ecossistema Boss Ledger.',
+      title: 'Benefícios para sua jornada financeira',
+      description: 'Benefícios e vantagens pensados para tornar sua experiência financeira mais simples, segura e completa.',
     },
     sections: [
       {
@@ -377,8 +369,8 @@ export const marketingPages: Page[] = [
     summary: 'Página institucional sobre tecnologia.',
     navigationLabel: 'Tecnologia',
     seo: {
-      title: 'Tecnologia',
-      description: 'Explicação institucional sobre plataforma, segurança e experiência digital.',
+      title: 'Tecnologia financeira',
+      description: 'Tecnologia, segurança e experiência digital para deixar suas decisões e operações financeiras mais eficientes.',
     },
     sections: [
       {
@@ -396,8 +388,8 @@ export const marketingPages: Page[] = [
     summary: 'Página de pré-cadastro e contato da Boss Ledger.',
     navigationLabel: 'Convites',
     seo: {
-      title: 'Solicitar convite',
-      description: 'Página premium de pré-cadastro para iniciar a experiência Boss Ledger.',
+      title: 'Convite Boss Ledger',
+      description: 'Solicite seu convite e conheça uma experiência financeira pensada para acompanhar seus próximos movimentos.',
     },
     sections: [
       {
@@ -433,8 +425,8 @@ export const marketingPages: Page[] = [
     summary: 'Página institucional de posicionamento.',
     navigationLabel: 'Manifesto',
     seo: {
-      title: 'Manifesto',
-      description: 'Página de marca, visão e posicionamento da Boss Ledger.',
+      title: 'Manifesto Boss Ledger',
+      description: 'Conheça a visão da Boss Ledger sobre relacionamento, inteligência financeira e construção de futuro.',
     },
     sections: [
       {
@@ -453,8 +445,8 @@ export const marketingPages: Page[] = [
     summary: 'Página institucional com canais oficiais de atendimento.',
     navigationLabel: 'Central de atendimento',
     seo: {
-      title: 'Central de atendimento',
-      description: 'Canais oficiais de contato da Boss Ledger com atendimento direto e sem intermediários.',
+      title: 'Atendimento Boss Ledger',
+      description: 'Encontre os canais oficiais da Boss Ledger e fale com nossa equipe sobre suas necessidades financeiras.',
     },
     sections: [
       {

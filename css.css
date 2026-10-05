@@ -1,0 +1,274 @@
+:root {
+  --bg: #050505;
+  --text: #f7f3ea;
+  --gold: #ddb25f;
+  --gold-bright: #e6c27a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+.invite-section {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 20px;
+  background:
+    radial-gradient(circle at top, rgba(221, 178, 95, 0.12), transparent 26%),
+    linear-gradient(180deg, #090909 0%, #050505 100%);
+}
+
+.invite-bg {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, rgba(221, 178, 95, 0.08), transparent 22%),
+    linear-gradient(180deg, rgba(7, 7, 7, 0), rgba(5, 5, 5, 0.68) 18%, rgba(5, 5, 5, 0.92));
+}
+
+.invite-container {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.invite-grid {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+.invite-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.invite-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(221, 178, 95, 0.15);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 8px 16px;
+  color: var(--gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.invite-eyebrow span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--gold);
+}
+
+.invite-copy h2 {
+  max-width: 560px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 0.96;
+}
+
+.invite-subtitle {
+  margin: 0;
+  color: rgba(225, 197, 143, 0.9);
+  font-size: 0.78rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+.invite-description {
+  max-width: 560px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.subject-pill {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02)),
+    linear-gradient(180deg, rgba(18,18,20,0.8), rgba(10,10,12,0.66));
+  padding: 12px 20px;
+  box-shadow:
+    0 14px 36px rgba(0,0,0,0.24),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.subject-pill span {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.58rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.subject-pill strong {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.form-shell {
+  border-radius: 32px;
+  padding: 1px;
+  background:
+    linear-gradient(135deg, rgba(255,236,196,0.26), rgba(255,255,255,0.08) 28%, rgba(255,255,255,0.02) 54%, rgba(255,236,196,0.16));
+  box-shadow:
+    0 28px 80px rgba(0,0,0,0.32),
+    0 0 0 1px rgba(255,235,186,0.05);
+}
+
+.form-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 31px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background:
+    radial-gradient(circle at top, rgba(255,232,188,0.1), transparent 24%),
+    linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.018)),
+    linear-gradient(180deg, rgba(14,14,16,0.92), rgba(7,7,9,0.82));
+  padding: 28px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    inset 0 -16px 32px rgba(0,0,0,0.18);
+}
+
+.invite-form {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 20px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span {
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  outline: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)),
+    linear-gradient(180deg, rgba(19,19,21,0.9), rgba(8,8,10,0.92));
+  padding: 14px 16px;
+  color: #fff;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.field textarea {
+  resize: none;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: rgba(221, 178, 95, 0.34);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.018)),
+    linear-gradient(180deg, rgba(21,21,24,0.94), rgba(10,10,12,0.96));
+}
+
+.lux-button {
+  display: inline-flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 235, 186, 0.24);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255,233,189,0.28), rgba(255,233,189,0.06)),
+    linear-gradient(180deg, #dfbb6f, #cf9f49);
+  color: #090909;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.28),
+    0 14px 30px rgba(201,162,77,0.18);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.lux-button:hover {
+  transform: translateY(-1px) scale(1.01);
+  filter: brightness(1.04);
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+@media (min-width: 768px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lux-button {
+    width: auto;
+    min-width: 272px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .invite-grid {
+    grid-template-columns: 0.84fr 1.16fr;
+  }
+
+  .invite-copy {
+    position: sticky;
+    top: 140px;
+  }
+}

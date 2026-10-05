@@ -481,6 +481,154 @@ video {
     text-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
   }
 
+  .executive-hero-media {
+    animation: executive-hero-drift 18s ease-in-out infinite alternate;
+    transform-origin: center center;
+  }
+
+  .executive-hero-line {
+    position: relative;
+  }
+
+  .executive-hero-line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(230,194,122,0.95), rgba(230,194,122,0.12));
+    transform: translateY(-50%);
+  }
+
+  .executive-profile-body {
+    letter-spacing: -0.012em;
+    line-height: 1.75;
+  }
+
+  .executive-profile-photo {
+    object-position: center 24%;
+    transform: scale(1.06);
+  }
+
+  .executive-profile-photo-benites {
+    object-position: center 22%;
+  }
+
+  .executive-profile-photo-lins {
+    object-position: center 22%;
+  }
+
+  .executive-profile-photo-eduardo {
+    object-position: center 30%;
+  }
+
+  .executive-profile-body > p + p {
+    margin-top: 1.25rem;
+  }
+
+  .executive-profile-body > p:has(+ .executive-profile-list) {
+    margin-bottom: 1.35rem;
+  }
+
+  .executive-profile-body > p.text-\[0\.65rem\] {
+    line-height: 1.4;
+  }
+
+  .executive-profile-list {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 1.45;
+  }
+
+  .executive-profile-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+
+  .executive-profile-list li::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 0.28rem;
+    height: 0.28rem;
+    border-radius: 999px;
+    background: rgba(221, 178, 95, 0.72);
+  }
+
+  .executive-specialist-card {
+    position: relative;
+    overflow: hidden;
+    transition: background-color 420ms ease, border-color 420ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .executive-specialist-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 0;
+    background: linear-gradient(180deg, #e6c27a, transparent);
+    transition: height 420ms ease;
+  }
+
+  .executive-specialist-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(230,194,122,0.22);
+    background-color: rgba(201,162,77,0.06);
+  }
+
+  .executive-specialist-card:hover::before {
+    height: 100%;
+  }
+
+  .executive-pillar-card {
+    position: relative;
+    overflow: hidden;
+    transition: background-color 420ms ease, border-color 420ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .executive-pillar-card:hover {
+    transform: translateY(-5px);
+    background-color: rgba(201,162,77,0.055);
+    border-color: rgba(230,194,122,0.2);
+  }
+
+  @keyframes executive-hero-drift {
+    from { transform: scale(1.02) translate3d(0, 0, 0); }
+    to { transform: scale(1.08) translate3d(-1.2%, -0.7%, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .executive-hero-media,
+    .executive-specialist-card,
+    .executive-pillar-card {
+      animation: none;
+      transition: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .executive-profile-copy {
+      padding-top: 3.5rem;
+      padding-bottom: 3.75rem;
+    }
+
+    .executive-profile-body {
+      margin-top: 1.75rem;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .executive-profile-photo {
+      transform: scale(1.04);
+    }
+  }
+
   .noise-overlay {
     background-image:
       linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
@@ -503,3 +651,131 @@ video {
     z-index: 2;
   }
 }
+
+.loan-portal { min-height: 100vh; position: relative; overflow: hidden; background: #070707; color: #f7f3ea; }
+.loan-portal__content { position: relative; z-index: 1; width: min(1180px, calc(100% - 40px)); margin: auto; padding: 30px 0 28px; }
+.loan-portal__grid { position: absolute; inset: 0; opacity: .28; background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to bottom, #000, transparent 88%); }
+.loan-portal__glow { position: absolute; border-radius: 999px; filter: blur(90px); pointer-events: none; }
+.loan-portal__glow--one { width: 460px; height: 380px; top: -150px; left: 10%; background: rgba(201,162,77,.13); }
+.loan-portal__glow--two { width: 340px; height: 300px; right: -90px; top: 40%; background: rgba(34,102,255,.1); }
+.loan-portal__header { display: flex; align-items: center; justify-content: space-between; }
+.loan-portal__brand { display: flex; align-items: center; gap: 11px; }
+.loan-portal__mark { display: grid; place-items: center; width: 43px; height: 43px; overflow: hidden; }
+.loan-portal__mark img { width: 62px; max-width: none; height: 62px; }
+.loan-portal__brand-name { color: #f4f1e9; font-size: 18px; letter-spacing: .28em; font-weight: 300; }
+.loan-portal__brand-name b { color: #dcb766; font-weight: 500; }
+.loan-portal__secure, .loan-portal__eyebrow { display: inline-flex; align-items: center; gap: 7px; color: #cfad63; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+.loan-portal__secure { color: rgba(247,243,234,.48); letter-spacing: .12em; }
+.loan-portal__intro { max-width: 720px; padding: 92px 0 47px; }
+.loan-portal__eyebrow { margin-bottom: 18px; }
+.loan-portal__intro h1 { margin: 0; font-size: clamp(3rem, 6vw, 5.5rem); line-height: .94; letter-spacing: -.065em; font-weight: 500; }
+.loan-portal__intro h1 em { color: #dcb766; font-family: Georgia, serif; font-weight: 400; }
+.loan-portal__intro p { margin: 25px 0 0; color: rgba(247,243,234,.55); font-size: 15px; }
+.loan-portal__panel { padding: 22px; border: 1px solid rgba(255,255,255,.1); border-radius: 22px; background: linear-gradient(140deg, rgba(255,255,255,.07), rgba(255,255,255,.018)); box-shadow: 0 28px 70px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter: blur(20px); }
+.loan-portal__panel-heading { display: flex; align-items: end; justify-content: space-between; padding: 3px 5px 19px; }
+.loan-portal__panel-heading > div > span { color: #fff; font-size: 21px; font-weight: 500; }
+.loan-portal__panel-heading p { margin: 5px 0 0; color: rgba(247,243,234,.43); font-size: 12px; }
+.loan-portal__count { color: #dcb766; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.loan-portal__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.loan-card { position: relative; display: flex; min-height: 85px; align-items: center; gap: 13px; overflow: hidden; padding: 16px 15px; border: 1px solid rgba(255,255,255,.08); border-radius: 13px; background: linear-gradient(135deg, rgba(255,255,255,.065), rgba(255,255,255,.015)); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+.loan-card:hover { transform: translateY(-3px); border-color: rgba(220,183,102,.55); background: linear-gradient(135deg, rgba(220,183,102,.14), rgba(255,255,255,.035)); }
+.loan-card__icon { display: grid; place-items: center; flex: 0 0 auto; width: 39px; height: 39px; border: 1px solid rgba(220,183,102,.28); border-radius: 11px; color: #dcb766; background: rgba(220,183,102,.08); }
+.loan-card__copy { display: grid; gap: 5px; min-width: 0; }
+.loan-card__copy strong { color: rgba(255,255,255,.91); font-size: 13px; font-weight: 500; }
+.loan-card__copy small { overflow: hidden; color: rgba(247,243,234,.4); font-size: 10px; white-space: nowrap; text-overflow: ellipsis; }
+.loan-card__arrow { display: grid; place-items: center; margin-left: auto; color: rgba(220,183,102,.55); transition: transform .2s ease, color .2s ease; }
+.loan-card:hover .loan-card__arrow { color: #e7ca84; transform: translate(2px,-2px); }
+.loan-card__shine { position: absolute; top: 0; left: -30%; width: 25%; height: 1px; background: #f5dfaa; opacity: .55; transform: skewX(-35deg); transition: left .5s ease; }
+.loan-card:hover .loan-card__shine { left: 110%; }
+.loan-portal__footer { display: flex; align-items: center; justify-content: space-between; padding: 27px 4px 0; color: rgba(247,243,234,.3); font-size: 10px; letter-spacing: .04em; }
+.loan-portal__footer span { display: inline-flex; align-items: center; gap: 7px; }
+.loan-portal__footer svg { color: #c9a24d; }
+@media (max-width: 840px) { .loan-portal__cards { grid-template-columns: repeat(2, 1fr); } .loan-portal__intro { padding-top: 70px; } }
+@media (max-width: 560px) { .loan-portal__content { width: min(100% - 28px, 460px); padding-top: 22px; } .loan-portal__brand-name { font-size: 15px; } .loan-portal__secure { font-size: 8px; } .loan-portal__intro { padding: 68px 0 34px; } .loan-portal__intro h1 { font-size: 3.15rem; } .loan-portal__intro p { font-size: 13px; line-height: 1.5; } .loan-portal__panel { padding: 13px; border-radius: 17px; } .loan-portal__panel-heading { padding: 4px 3px 14px; } .loan-portal__panel-heading > div > span { font-size: 18px; } .loan-portal__count { font-size: 9px; } .loan-portal__cards { grid-template-columns: 1fr; gap: 8px; } .loan-card { min-height: 70px; } .loan-portal__footer { flex-direction: column; align-items: flex-start; gap: 11px; } }
+
+/* Portal de solicitações — composição institucional Boss Ledger */
+.loan-portal { background: #050505; }
+.loan-portal__grid, .loan-portal__glow { display: none; }
+.loan-portal__content { width: min(100%, 1000px); padding: 54px 32px 42px; }
+.loan-portal__header { justify-content: center; padding-bottom: 54px; }
+.loan-portal__logo { display: block; width: 205px; height: auto; object-fit: contain; }
+.loan-portal__brand, .loan-portal__secure { display: none; }
+.loan-portal__intro { max-width: none; padding: 0 0 42px; text-align: center; }
+.loan-portal__eyebrow { justify-content: center; margin-bottom: 19px; color: #c9a24d; font-size: 10px; letter-spacing: .32em; }
+.loan-portal__intro h1 { color: #f7f3ea; font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; letter-spacing: -.04em; line-height: 1.02; }
+.loan-portal__intro h1 em { color: inherit; font-family: inherit; font-style: normal; font-weight: inherit; }
+.loan-portal__intro p { margin-top: 14px; color: rgba(247,243,234,.58); font-family: var(--font-sans); font-size: 13px; font-weight: 400; letter-spacing: -.01em; line-height: 1.5; }
+.loan-portal__panel { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+.loan-portal__panel-heading { display: flex; justify-content: center; padding: 0 0 19px; text-align: center; }
+.loan-portal__panel-heading > div > span { color: rgba(247,243,234,.42); font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
+.loan-portal__count { display: none; }
+.loan-portal__cards { grid-template-columns: repeat(3, 1fr); gap: 13px 17px; }
+.loan-card { min-height: 62px; justify-content: center; padding: 15px 18px; border: 1px solid rgba(201,162,77,.26); border-radius: 2px; background: #0b0b0b; box-shadow: none; text-align: center; }
+.loan-card:hover { transform: translateY(-2px); border-color: #c9a24d; background: #11100d; }
+.loan-card__icon, .loan-card__arrow, .loan-card__shine { display: none; }
+.loan-card__copy { display: block; }
+.loan-card__copy strong { color: #f3f0e8; font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+.loan-card__copy small { display: none; }
+.loan-portal__footer { justify-content: center; padding-top: 47px; color: rgba(247,243,234,.3); font-size: 10px; }
+.loan-portal__footer span:first-child { display: none; }
+@media (max-width: 700px) { .loan-portal__content { padding: 34px 18px 30px; } .loan-portal__header { padding-bottom: 42px; } .loan-portal__logo { width: 175px; } .loan-portal__cards { grid-template-columns: repeat(2, 1fr); gap: 10px; } .loan-card { min-height: 58px; padding: 12px 9px; } .loan-card__copy strong { font-size: 11px; } }
+@media (max-width: 390px) { .loan-portal__cards { grid-template-columns: 1fr; } }
+
+.loan-card { cursor: pointer; font: inherit; width: 100%; }
+.loan-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 22px; background: rgba(0,0,0,.78); backdrop-filter: blur(8px); }
+.loan-modal__window { width: min(100%, 720px); height: min(860px, calc(100vh - 44px)); overflow: hidden; border: 1px solid rgba(201,162,77,.45); border-radius: 5px; background: #fff; box-shadow: 0 26px 90px rgba(0,0,0,.65); }
+.loan-modal__header { display: flex; align-items: center; justify-content: space-between; min-height: 66px; padding: 13px 20px; color: #171717; background: #f8f8f8; border-bottom: 1px solid #dedede; }
+.loan-modal__header div { display: grid; gap: 4px; }
+.loan-modal__header span { color: #9d7a35; font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.loan-modal__header strong { font-size: 15px; font-weight: 600; }
+.loan-modal__close { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; color: #555; background: transparent; font-size: 28px; line-height: 1; cursor: pointer; }
+.loan-modal__close:hover { color: #111; background: #e8e8e8; }
+.loan-modal__iframe { display: block; width: 100%; height: calc(100% - 66px); border: 0; background: #fff; }
+@media (max-width: 560px) { .loan-modal { padding: 0; } .loan-modal__window { width: 100%; height: 100%; border: 0; border-radius: 0; } }
+
+/* Ações principais em dourado Boss Ledger */
+.loan-card { border-color: rgba(255,235,186,.32); background: linear-gradient(180deg, #e3c77d 0%, #c89a43 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 8px 20px rgba(0,0,0,.18); }
+.loan-card:hover { border-color: #f0d99b; background: linear-gradient(180deg, #ecd38e 0%, #d2a64f 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 24px rgba(201,162,77,.2); }
+.loan-card__copy strong { color: #0b0b0b; font-weight: 600; }
+
+/* Acabamento padrão dos CTAs da marca e respiro da grade */
+.loan-portal__cards { column-gap: 24px; row-gap: 20px; }
+.loan-card { min-height: 66px; border-radius: 999px; padding-inline: 24px; }
+@media (max-width: 700px) { .loan-portal__cards { column-gap: 15px; row-gap: 15px; } .loan-card { min-height: 62px; border-radius: 999px; padding-inline: 16px; } }
+@media (max-width: 390px) { .loan-portal__cards { row-gap: 13px; } }
+
+/* Modal com largura estável para os formulários Wix */
+.loan-modal { width: 100%; min-width: 0; }
+.loan-modal__window { display: flex; flex-direction: column; width: min(92vw, 760px); min-width: min(320px, 92vw); height: min(88vh, 860px); }
+.loan-modal__iframe { flex: 1 1 auto; width: 100%; min-width: 0; min-height: 0; height: auto; }
+@media (max-width: 560px) { .loan-modal__window { min-width: 100%; width: 100%; height: 100%; } }
+
+/* Rolagem institucional no modal: evita o scrollbar branco interno do Wix */
+.loan-modal__window { display: block; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #c9a24d #151515; }
+.loan-modal__window::-webkit-scrollbar { width: 9px; }
+.loan-modal__window::-webkit-scrollbar-track { background: #151515; }
+.loan-modal__window::-webkit-scrollbar-thumb { border: 2px solid #151515; border-radius: 999px; background: linear-gradient(180deg, #ead28e, #b8862e); }
+.loan-modal__window::-webkit-scrollbar-thumb:hover { background: #f0d99b; }
+.loan-modal__header { position: sticky; top: 0; z-index: 2; }
+.loan-modal__iframe { display: block; flex: none; width: 100%; height: 2200px; min-height: 2200px; }
+@media (max-width: 560px) { .loan-modal__iframe { height: 2400px; min-height: 2400px; } }
+
+/* Retorno ao modal anterior: rolagem livre, indicador visual oculto */
+.loan-modal__window { display: flex; flex-direction: column; overflow: hidden; scrollbar-width: none; }
+.loan-modal__window::-webkit-scrollbar { display: none; width: 0; }
+.loan-modal__header { position: static; }
+.loan-modal__iframe { display: block; flex: 1 1 auto; width: calc(100% + 12px); max-width: none; min-width: 0; min-height: 0; height: auto; margin-right: -12px; }
+@media (max-width: 560px) { .loan-modal__iframe { width: calc(100% + 12px); max-width: none; margin-right: -12px; } }
+
+/* Formulários sem moldura branca visível */
+.loan-modal__window { border: 0; background: #1d1b1e; }
+.loan-modal__iframe { border: 0 !important; outline: 0; margin-top: -8px; height: calc(100% + 8px); min-height: calc(100% + 8px); }
+
+/* Recorte definitivo das bordas nativas do documento Wix */
+.loan-modal__frame-shell { flex: 1 1 auto; min-height: 0; overflow: hidden; background: #1d1b1e; }
+.loan-modal__frame-shell .loan-modal__iframe { display: block; width: calc(100% + 20px); max-width: none; height: calc(100% + 14px); min-height: calc(100% + 14px); margin: -8px -20px -6px 0; }
+@media (max-width: 560px) { .loan-modal__frame-shell .loan-modal__iframe { width: calc(100% + 20px); margin-right: -20px; } }
+
+/* Wordmark textual, sem imagem recortada */
+.loan-portal__header { padding-bottom: 26px; }
+.loan-portal__logo { display: none; }
