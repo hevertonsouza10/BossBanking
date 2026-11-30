@@ -147,10 +147,10 @@ function XGoldIcon({ className }: FooterIconProps) {
 }
 
 const navigationLinks = [
-  { label: 'Sobre', href: '/conheca-nossa-agencia' },
+  { label: 'Sobre', href: '/conheca-nossa-fintech' },
   { label: 'Executivos', href: '/executivos' },
   { label: 'Produtos', href: '/operacoes-estruturadas' },
-  { label: 'Empréstimos & créditos', href: '/solicitacoes-de-credito' },
+  { label: 'Empréstimos e crédito', href: '/solicitacoes-de-credito' },
   { label: 'Dúvidas', href: '/contato' },
   { label: 'Notícias', href: '/noticias-boss' },
 ];
@@ -197,12 +197,12 @@ function LinkedInGoldIcon({ className }: FooterIconProps) {
 }
 const socialLinks = [
   { label: 'WhatsApp', href: 'https://wa.me/555121659459', icon: WhatsAppGoldIcon },
-  { label: 'Facebook', href: 'https://www.facebook.com/sejabossbank/', icon: FacebookGoldIcon },
-  { label: 'Instagram', href: 'https://www.instagram.com/sejabossbank', icon: InstagramGoldIcon },
-  { label: 'X', href: 'https://x.com/sejabossbank', icon: XGoldIcon },
-  { label: 'TikTok', href: 'https://www.tiktok.com/@sejabossbank', icon: TikTokGoldIcon },
-  { label: 'YouTube', href: 'https://www.youtube.com/@sejabossbank', icon: YouTubeGoldIcon },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/sejabossbank/', icon: LinkedInGoldIcon },
+  { label: 'Facebook', href: 'https://www.facebook.com/sejabossledger', icon: FacebookGoldIcon },
+  { label: 'Instagram', href: 'https://www.instagram.com/sejabossledger', icon: InstagramGoldIcon },
+  { label: 'X', href: 'https://x.com/sejabossledger', icon: XGoldIcon },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@sejabossoficial', icon: TikTokGoldIcon },
+  { label: 'YouTube', href: 'https://www.youtube.com/@sejabossledger', icon: YouTubeGoldIcon },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/sejabossoficial', icon: LinkedInGoldIcon },
 ];
 
 const policyLinks = [
@@ -229,7 +229,7 @@ const storeLinks = [
 ];
 
 const legalDisclaimer =
-  'Este material foi elaborado pela Boss Ledger LTDA, inscrita no CNPJ sob o nº 62.169.944/0001-44, marca Boss Ledger ("Boss Ledger"), e possui caráter meramente informativo, não constituindo oferta, recomendação e/ou garantia de contratação dos produtos e serviços aqui mencionados. Todo conteúdo deste material está sujeito às análises internas de elegibilidade, crédito, compliance e cadastro, além de não configurar recomendação quanto à manutenção, compra ou venda de ativos financeiros e valores mobiliários. Os prazos, taxas, benefícios e demais condições aqui contidos são meramente indicativos e poderão ser alterados sem aviso prévio. Quaisquer condições promocionais aqui previstas poderão ser alteradas, suspensas ou canceladas a qualquer tempo, sem necessidade de prévia ciência ou concordância do cliente. A Boss Ledger não se responsabiliza por endividamentos, prejuízos diretos ou indiretos, que decorram da utilização deste material. Eventuais ativos, operações, fundos e/ou instrumentos financeiros discutidos neste material podem não ser adequados para todos os clientes. Este material não considera objetivos, situação financeira ou necessidades específicas de qualquer cliente. Antes de tomar qualquer decisão de investimento e/ou contratação de produtos e serviços aqui mencionados, recomenda-se a obtenção de orientação financeira independente. Desempenhos anteriores não são necessariamente indicativos de resultados futuros. Investimentos em mercados financeiros e de capitais estão sujeitos a riscos, inclusive de perda superior ao valor do capital investido. Em caso de conflito entre os termos deste material e eventuais instrumentos contratuais, regulamentos ou condições específicas aplicáveis, estes últimos prevalecerão. Algumas operações estão sujeitas a cobranças. Este material é destinado à circulação exclusiva para a rede de relacionamento da Boss Ledger, não podendo ser reproduzido ou distribuído a terceiros sem consentimento prévio e expresso. O cliente consente com o uso de dados pela Boss Ledger nos termos de sua Política de Privacidade. Para mais informações sobre produtos, tabelas de custos operacionais e políticas de cobrança, entre em contato pelos canais oficiais: (51) 2165-9459, 0800 130 1212 e contato@bossbanking.com.br.';
+  'Este material foi elaborado pela BOSS LEDGER S/A - 53314245000150, marca Boss Ledger ("Boss Ledger"), e possui caráter meramente informativo, não constituindo oferta, recomendação e/ou garantia de contratação dos produtos e serviços aqui mencionados. Todo conteúdo deste material está sujeito às análises internas de elegibilidade, crédito, compliance e cadastro, além de não configurar recomendação quanto à manutenção, compra ou venda de ativos financeiros e valores mobiliários. Os prazos, taxas, benefícios e demais condições aqui contidos são meramente indicativos e poderão ser alterados sem aviso prévio. Quaisquer condições promocionais aqui previstas poderão ser alteradas, suspensas ou canceladas a qualquer tempo, sem necessidade de prévia ciência ou concordância do cliente. A Boss Ledger não se responsabiliza por endividamentos, prejuízos diretos ou indiretos, que decorram da utilização deste material. Eventuais ativos, operações, fundos e/ou instrumentos financeiros discutidos neste material podem não ser adequados para todos os clientes. Este material não considera objetivos, situação financeira ou necessidades específicas de qualquer cliente. Antes de tomar qualquer decisão de investimento e/ou contratação de produtos e serviços aqui mencionados, recomenda-se a obtenção de orientação financeira independente. Desempenhos anteriores não são necessariamente indicativos de resultados futuros. Investimentos em mercados financeiros e de capitais estão sujeitos a riscos, inclusive de perda superior ao valor do capital investido. Em caso de conflito entre os termos deste material e eventuais instrumentos contratuais, regulamentos ou condições específicas aplicáveis, estes últimos prevalecerão. Algumas operações estão sujeitas a cobranças. Este material é destinado à circulação exclusiva para a rede de relacionamento da Boss Ledger, não podendo ser reproduzido ou distribuído a terceiros sem consentimento prévio e expresso. O cliente consente com o uso de dados pela Boss Ledger nos termos de sua Política de Privacidade. Conforme exigências de regulamentação do Banco Central, informamos que a custódia de ativos desta instituição é realizada pela SWAP Instituição de Pagamento S.A. (COMPE 783) e/ou pela PAGME Instituição de Pagamento LTDA (COMPE 660), não estando os ativos em posse direta pela Boss Ledger S/A. Para mais informações sobre produtos, tabelas de custos operacionais e políticas de cobrança, entre em contato pelos canais oficiais: (51) 2165-9459, 0800 130 1212 e sac@bossledger.com.br.';
 
 export default function SiteFooter() {
   return (
@@ -245,8 +245,8 @@ export default function SiteFooter() {
                   <p>Av. Whilhelm Rotermund 124, Morro do Espelho</p>
                   <p>São Leopoldo/RS, CEP 93.030.135</p>
                   <p>(51) 2165-9459 | 0800 130 1212</p>
-                  <Link href="mailto:contato@bossbanking.com.br" className="transition hover:text-white/84">
-                    contato@bossbanking.com.br
+                  <Link href="mailto:contato@bossledger.com.br" className="transition hover:text-white/84">
+                    contato@bossledger.com.br
                   </Link>
                 </div>
               </div>
@@ -351,7 +351,7 @@ export default function SiteFooter() {
           </div>
 
           <div className="flex flex-col gap-2 pt-3 text-[0.72rem] text-white/30 lg:flex-row lg:items-center lg:justify-between">
-            <div className="text-white/24">&copy; 2025 por Boss Ledger LTDA - CNPJ: 62.169.944/0001-44.</div>
+            <div className="text-white/24">&copy; 2025 por BOSS LEDGER S/A - 53314245000150.</div>
             <div className="text-white/24 lg:text-right">Todos os direitos reservados.</div>
           </div>
         </div>
